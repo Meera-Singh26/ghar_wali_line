@@ -37,10 +37,3 @@ Chrome-only Web Speech (free, but weak in noise). JSON file store (resets on Ren
 
 ## 5-minute demo script
 0:00 show the page. 0:30 Mummy picks Hinglish + Food, talks 4 turns. 2:00 switch topic to Health, say "seene mein dard", show red 112 banner. 3:00 tap "Meera ko call karwao". 3:30 open dashboard: urgent card first, summary, open questions, WhatsApp reply. 4:30 say what broke and what you would build next.
-
-## Failure log (fill after parents test)
-| What happened | When | Cause | Fix / not fixed |
-|---|---|---|---|
-| | | | |
-
-Parent's reaction (their words): 
