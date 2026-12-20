@@ -1,0 +1,6 @@
+node_modules
+.env
+data/*.json
+public/photos/*.jpg
+public/photos/*.png
+public/voice/*.mp3

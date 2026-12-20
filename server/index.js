@@ -1,0 +1,11 @@
+require('dotenv').config();
+const express = require('express'), path = require('path');
+const app = express();
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '20kb' }));
+app.use(express.static(path.join(__dirname, '../public')));
+app.use('/api', require('./routes/api'));
+app.use((err, req, res, next) => res.status(400).json({ error: 'bad request' }));
+const port = process.env.PORT || 3000;
+if (require.main === module) app.listen(port, () => console.log(`Ghar Wali Line on http://localhost:${port} | LLM: ${require('./services/llm').enabled() ? 'Gemini' : 'fallback mode (no GEMINI_API_KEY)'}`));
+module.exports = app;

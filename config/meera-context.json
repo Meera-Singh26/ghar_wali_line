@@ -1,0 +1,13 @@
+{
+  "name": "Meera",
+  "about": "B.Tech CSE (AI & ML) student at VIT, living in a hostel, far from home.",
+  "routine": "Classes in the morning, lab or project work in the afternoon, free after 8 pm on most days.",
+  "okToShare": ["Studies are going fine", "Eating mess food, sometimes ordering from outside", "Busy with projects and an internship"],
+  "deflect": ["Money amounts", "Exact travel dates", "Anything about relationships"],
+  "callbackWindow": "after 8 pm",
+  "parents": {
+    "mummy": { "label": "Mummy", "phone": "" },
+    "papa": { "label": "Papa", "phone": "" },
+    "other": { "label": "Ji", "phone": "" }
+  }
+}

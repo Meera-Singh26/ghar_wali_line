@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghar Wali Line</title>
+<meta name="description" content="Meera ki taraf se baat karne wali ghar ki line.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <h1 class="hand">Ghar Wali Line</h1><div class="sub" id="tag"></div>
+  <svg class="hero" viewBox="0 0 420 190" role="img" aria-label="Maa aur beti haath pakde hue">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#ffe39a00"/></radialGradient></defs>
+    <circle cx="210" cy="95" r="95" fill="url(#g)"/><path d="M0 170Q105 150 210 170T420 170V190H0Z" fill="#4f6b3a"/>
+    <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
+      <path d="M120 175c-6-45 0-75 22-82h18c22 7 28 37 22 82z" fill="#b34a2e" stroke="#3b2418"/><circle cx="151" cy="70" r="20" fill="#e8b48a"/><path d="M131 66c0-22 40-22 40 0c-8-8-32-8-40 0z" fill="#3b2418"/><circle cx="151" cy="53" r="7" fill="#3b2418"/>
+      <path d="M232 175c-3-30 0-48 14-52h14c14 4 17 22 14 52z" fill="#e8a317"/><circle cx="253" cy="104" r="15" fill="#e8b48a"/><path d="M238 101c0-17 30-17 30 0c-6-6-24-6-30 0z" fill="#3b2418"/><path d="M262 118c8 10 12 20 14 30" fill="none" stroke="#3b2418" stroke-width="12" stroke-linecap="round" stroke-opacity="0"/>
+      <path d="M180 120l60 8" fill="none" stroke="#e8b48a" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g><path d="M335 150h38c0 12-8 18-19 18s-19-6-19-18z" fill="#e8a317" stroke="#3b2418" stroke-width="3"/><path d="M354 148c-7-10-1-17 0-24c5 7 7 14 0 24z" fill="#e8a317" stroke="#3b2418" stroke-width="2"/></g>
+    <path d="M52 175v-30M52 150c-14-6-18-16-16-26c12 4 17 12 16 26zM52 148c12-8 20-8 28-4c-6 8-16 10-28 4z" fill="#4f6b3a" stroke="#3b2418" stroke-width="2.5"/>
+  </svg>
+</header>
+<main>
+  <section class="card" id="setup">
+    <div class="row" id="langs" role="group" aria-label="Language"></div>
+    <label id="lWho"></label><div class="row" id="who"></div>
+    <label id="lTopic" for="topic"></label><select id="topic"></select>
+    <button class="go" id="start"></button>
+  </section>
+  <section class="card hidden" id="call">
+    <div class="alert hidden" id="alert"></div>
+    <div class="bubbles" id="log" aria-live="polite"></div>
+    <button class="mic" id="mic" aria-label="Microphone">&#127908;</button>
+    <div class="status" id="status"></div>
+    <div class="row"><button class="link" id="again"></button><button class="link" id="end"></button></div>
+    <input type="text" id="typed" autocomplete="off"><button class="go" id="send"></button>
+  </section>
+  <div class="row"><button class="go" id="cb" style="background:var(--leaf);color:#fff"></button></div>
+</main>
+<script src="app.js"></script></body></html>

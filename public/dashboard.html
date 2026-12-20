@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meera's callback cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Mukta:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Callback cards</h1></header><main class="dash">
+<section class="card" id="gate"><label for="pin">PIN</label><input type="password" id="pin" autocomplete="off"><button class="go" id="open">Open</button><small id="err"></small></section>
+<section id="app" class="hidden"><div class="stats" id="stats"></div><div id="mode"></div><div id="list"></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let pin='';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+  const r=await fetch('/api/cards',{headers:{'x-pin':pin}});
+  if(!r.ok){$('err').textContent='Wrong PIN';return}
+  const {cards,llm}=await r.json();sessionStorage.pin=pin;$('gate').classList.add('hidden');$('app').classList.remove('hidden');
+  const today=cards.filter(c=>c.at.slice(0,10)===new Date().toISOString().slice(0,10)),open=cards.filter(c=>!c.resolved);
+  $('stats').innerHTML=[['Today',today.length],['Open',open.length],['Urgent',open.filter(c=>c.urgency==='URGENT').length]].map(([a,b])=>`<div class="stat"><b>${b}</b>${a}</div>`).join('');
+  $('mode').innerHTML=llm?'':'<p class="alert">Gemini key missing: fallback mode</p>';
+  const order={URGENT:0,'call today':1,normal:2};
+  $('list').innerHTML=[...cards].sort((a,b)=>a.resolved-b.resolved||order[a.urgency]-order[b.urgency]||b.at.localeCompare(a.at)).map(c=>`
+  <div class="card" style="${c.resolved?'opacity:.55':''}"><span class="badge ${c.urgency==='URGENT'?'URGENT':c.urgency==='call today'?'call':''}">${esc(c.urgency)}</span>
+  <h2>${esc(c.who)} &middot; ${esc(c.topic)}</h2><small>${new Date(c.at).toLocaleString()} &middot; mood: ${esc(c.mood)} &middot; call back: ${esc(c.callbackTime)}${c.usedFallback?' &middot; fallback replies used':''}</small>
+  <ul>${c.summary.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${c.asks?.length?`<b>Asked:</b><ul>${c.asks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  ${c.openQuestions?.length?`<b>Open questions for you:</b><ul>${c.openQuestions.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  <a class="wa" href="${esc(c.whatsapp)}" target="_blank" rel="noopener">WhatsApp reply</a>
+  <button class="link" onclick="res('${c.id}',${!c.resolved})">${c.resolved?'Reopen':'Mark done'}</button>
+  ${c.transcript?.length?`<details><summary>Transcript</summary>${c.transcript.map(t=>`<p><b>${t.role}:</b> ${esc(t.text)}</p>`).join('')}</details>`:''}</div>`).join('')||'<p>No calls yet.</p>';
+}
+async function res(id,v){await fetch('/api/cards/'+id+'/resolve',{method:'POST',headers:{'x-pin':pin,'Content-Type':'application/json'},body:JSON.stringify({resolved:v})});load()}
+$('open').onclick=()=>{pin=$('pin').value;load()};$('pin').onkeydown=e=>{if(e.key==='Enter')$('open').click()};
+if(sessionStorage.pin){pin=sessionStorage.pin;load()}
+</script></body></html>
